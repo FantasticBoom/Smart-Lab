@@ -198,8 +198,6 @@ class SmartLabAgent:
                     else:
                         logging.warning(f"[Security] Mendeteksi percobaan instalasi: {process_name}")
                         try:
-                            # Gunakan taskkill daripada process.Terminate() untuk menghindari bug IDispatch pada library wmi
-                            # di mana process.Terminate mengeksekusi metode namun mengembalikan integer (0) sehingga error saat diberi tanda kurung ()
                             import subprocess
                             subprocess.run(['taskkill', '/F', '/PID', str(process.ProcessId)], capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
                             logging.info(f"[Security] Berhasil menghentikan {process_name}.")
